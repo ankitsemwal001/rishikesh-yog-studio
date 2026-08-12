@@ -1,0 +1,71 @@
+.reviews {
+  background: var(--color-secondary);
+  color: #fff;
+  padding-block: 96px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.title {
+  color: #fff;
+}
+
+.ratingLine {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+}
+
+.list {
+  list-style: none;
+  margin-top: 52px;
+  display: grid;
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-secondary-light);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.stars {
+  color: var(--color-primary);
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+
+.quote {
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.92);
+  quotes: none;
+}
+
+.attr {
+  margin-top: auto;
+  padding-top: 20px;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-primary);
+}
+
+@media (min-width: 900px) {
+  .list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

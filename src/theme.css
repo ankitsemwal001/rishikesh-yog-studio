@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Rishikesh Yog Studio — global theme & base styles
+   Re-theme the whole site by editing the tokens in :root below.
+   ========================================================================== */
+
+:root {
+  /* Primary — warm marigold/saffron, used for CTAs, accents, active states */
+  --color-primary: #E0972F;
+  --color-primary-dark: #B5622A;
+
+  /* Secondary — deep dusk indigo, used for header/footer, dark sections, headings */
+  --color-secondary: #1C2B3A;
+  --color-secondary-light: #28405599;
+
+  /* Supporting neutrals */
+  --color-bg: #F3EAD9;      /* parchment background */
+  --color-bg-alt: #EEE2C8;  /* slightly darker section background */
+  --color-accent: #7C9A86;  /* muted sage green, sparing use only */
+  --color-text: #1C2B3A;
+  --color-text-muted: #4A4038;
+  --color-line: #C9B995;
+
+  /* Typography */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cutive Mono', ui-monospace, monospace;
+
+  /* Layout */
+  --nav-height: 72px;
+  --container: 1120px;
+  --radius: 14px;
+  --shadow-card: 0 10px 30px rgb(28 43 58 / 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  line-height: 1.12;
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+
+a { color: inherit; text-decoration: none; }
+ul, ol { padding: 0; }
+
+img { display: block; max-width: 100%; }
+
+section { scroll-margin-top: calc(var(--nav-height) + 10px); }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Mono eyebrow label above section titles */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  margin-top: 10px;
+}
+
+/* Buttons & links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(224 151 47 / 0.35);
+}
+
+.btn-dark { background: var(--color-secondary); color: #fff; }
+.btn-dark:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(28 43 58 / 0.3);
+}
+
+.btn-ghost { background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / 0.4); }
+.btn-ghost:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover { transform: none; }
+}
+
+/* Image with gradient fallback (see components/Img.jsx) */
+.imgWrap { position: relative; overflow: hidden; }
+.imgWrap img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.imgFallback {
+  position: absolute;
+  inset: 0;
+}

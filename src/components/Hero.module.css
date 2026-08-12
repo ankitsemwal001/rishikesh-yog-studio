@@ -1,0 +1,130 @@
+.hero {
+  position: relative;
+  background: var(--color-secondary);
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px 420px at 12% 8%, rgb(224 151 47 / 0.18), transparent 60%),
+    radial-gradient(700px 500px at 92% 88%, rgb(124 154 134 / 0.18), transparent 60%);
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  gap: 40px;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: 72px;
+}
+
+.content {
+  display: grid;
+  gap: 26px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.title {
+  color: #fff;
+  font-size: clamp(2.7rem, 7.5vw, 4.7rem);
+  font-weight: 700;
+  line-height: 1.04;
+}
+
+.line { display: block; }
+
+.title em {
+  font-style: italic;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.sub {
+  max-width: 560px;
+  color: rgb(255 255 255 / 0.78);
+  font-size: 1.05rem;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.statWrap {
+  display: flex;
+}
+
+.statCard {
+  background: var(--color-secondary-light);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.statRating {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.statBig {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+.statStar {
+  color: var(--color-primary);
+  align-self: center;
+}
+
+.statCount {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.statQuote {
+  margin-top: 14px;
+  font-size: 0.96rem;
+  font-style: italic;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.statAttr {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-primary);
+}
+
+@media (min-width: 960px) {
+  .inner {
+    grid-template-columns: 1.35fr 0.85fr;
+    column-gap: 60px;
+  }
+  .statWrap {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    justify-content: flex-end;
+  }
+}

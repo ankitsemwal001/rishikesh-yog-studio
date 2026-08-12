@@ -1,0 +1,90 @@
+.schedule {
+  background: var(--color-bg);
+  padding-block: 96px;
+}
+
+.grid {
+  display: grid;
+  gap: 56px;
+  align-items: center;
+}
+
+.copy p {
+  margin-top: 18px;
+  color: var(--color-text-muted);
+  max-width: 520px;
+}
+
+.facts {
+  list-style: none;
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--color-text);
+}
+
+.facts li::before {
+  content: '— ';
+  color: var(--color-primary);
+}
+
+.btn {
+  margin-top: 30px;
+}
+
+.arcWrap {
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.arc {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.track {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 2;
+}
+
+.open {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.dot {
+  fill: var(--color-primary-dark);
+}
+
+.tickLabel {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  fill: var(--color-text-muted);
+}
+
+.arcMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 26px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--color-primary-dark);
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 40px;
+  }
+}
